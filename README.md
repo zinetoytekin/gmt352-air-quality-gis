@@ -1,16 +1,11 @@
 # Urban Air Quality Monitoring and Early Warning System
-**Course:** GMT 352 – Geographical Information Systems (Final Project)  
-**Institution:** Hacettepe University, Department of Geomatics Engineering  
-**Instructor:** Dr. Berk Anbaroğlu  
 
----
 
 ## 1. Problem Definition
 Rapid urbanization and increasing vehicular and industrial emissions have made air pollution a critical public health and environmental challenge in metropolitan areas. Existing air quality monitoring networks often provide raw, fragmented data without spatial context, making it difficult for citizens—especially vulnerable groups (children, elderly, respiratory patients)—to assess localized risks near sensitive zones such as schools and hospitals.
 
 This project designs a geospatial engineering system that integrates real-time/historical air quality measurements with urban spatial data to monitor pollutant levels (PM2.5, PM10, NO2), detect threshold exceedances, and issue location-based early warnings.
 
----
 
 ## 2. UN Sustainable Development Goals (SDG) Linkage
 This system directly supports **SDG 11 (Sustainable Cities and Communities)** and **SDG 3 (Good Health and Well-being)**:
@@ -20,7 +15,6 @@ This system directly supports **SDG 11 (Sustainable Cities and Communities)** an
 **Contribution to Measuring Indicators:**  
 The relational spatial database continuously aggregates station-level PM2.5 and PM10 readings over time and links them to urban districts and population-dense sensitive zones. Through spatial and temporal SQL queries, the system automatically computes population-weighted monthly/annual mean pollutant concentrations and identifies regions exceeding World Health Organization (WHO) air quality guidelines.
 
----
 
 ## 3. Literature Review (Scopus Paper Integration)
 * **Reference:** *Localizing SDG 11.6.2 via Earth Observation, Modelling and Spatial Analysis*, Remote Sensing, 15(4), 1082 (2023).
@@ -30,7 +24,6 @@ The relational spatial database continuously aggregates station-level PM2.5 and 
   1. **Population-Weighted Spatial Schema:** Directly inspired by the paper's SDG 11.6.2 methodology, our `DISTRICT` entity stores `population` and `area_km2` alongside `MONITORING_STATION` readings, enabling SQL queries that compute population-weighted PM2.5 averages per district.
   2. **Threshold-Based Early Warnings:** The WHO and EU limit values discussed in the paper were adopted as the trigger thresholds in our `ALERT` entity to classify pollution severity and notify vulnerable groups near `SENSITIVE_ZONE` locations.
 
----
 
 ## 4. Legal and Ethical Aspects
 * **Data Privacy (KVKK / GDPR):** Citizens subscribing to location-based alerts share personal contact details and spatial coordinates. The system collects only minimal necessary data, anonymizes user locations in analytical queries, and requires explicit consent.
@@ -39,7 +32,6 @@ The relational spatial database continuously aggregates station-level PM2.5 and 
   * *Transparency & Reliability:* Sensor calibration status and data timestamps are visible to prevent public panic caused by false alarms or faulty sensors.
   * *Environmental Justice:* Monitoring and alert prioritization cover all urban districts equitably, ensuring low-income or high-density areas near industrial zones are not underrepresented.
 
----
 
 ## 5. Mini-World, Stakeholders, and Requirements
 ### Mini-World
@@ -58,7 +50,7 @@ The system models an urban metropolitan area divided into **Districts** containi
 * **FR-4:** Users shall be able to query current air quality near sensitive zones and receive notifications for their subscribed districts.
 * **FR-5:** Urban planners shall be able to generate aggregated statistical reports (e.g., population-weighted annual mean PM2.5 per district) to track SDG 11.6.2.
 
----
+
 
 ## 6. System Design & Diagrams
 All architectural and UML diagrams are stored in the `diagrams/` directory:
@@ -67,7 +59,7 @@ All architectural and UML diagrams are stored in the `diagrams/` directory:
 * **State-Machine Diagram:** `diagrams/state_machine_diagram.png`
 * **Sequence Diagram:** `diagrams/sequence_diagram.png`
 
----
+
 
 ## 7. Repository Structure
 ```text
