@@ -2,6 +2,8 @@ import sqlite3
 import random
 from datetime import datetime, timedelta
 
+random.seed(42)
+
 conn = sqlite3.connect("air_quality.db")
 cur = conn.cursor()
 
@@ -78,21 +80,24 @@ CREATE TABLE USER (
 
 ROW_COUNT = 250
 
-# 2. DISTRICT (250 kayit)
-base_districts = ["Cankaya", "Kecioren", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altindag", "Golbasi", "Pursaklar", "Polatli"]
+# 2. DISTRICT (250 Istanbul sektor kaydi)
+base_districts = [
+    "Kadikoy", "Uskudar", "Besiktas", "Atasehir", "Maltepe",
+    "Sisli", "Bakirkoy", "Fatih", "Beyoglu", "Kartal"
+]
 for i in range(1, ROW_COUNT + 1):
     name = f"{random.choice(base_districts)}_Sector_{i}"
     pop = random.randint(15000, 120000)
     area = round(random.uniform(2.5, 45.0), 2)
     cur.execute("INSERT INTO DISTRICT VALUES (?, ?, ?, ?)", (i, name, pop, area))
 
-# 3. MONITORING_STATION (250 kayit)
+# 3. MONITORING_STATION (250 kayit - Istanbul koordinatlari)
 statuses = ["Active", "Active", "Active", "Maintenance", "Faulty"]
 for i in range(1, ROW_COUNT + 1):
     d_id = random.randint(1, ROW_COUNT)
-    s_name = f"AQ_Station_{i:03d}"
-    lat = round(random.uniform(39.80, 40.05), 5)
-    lon = round(random.uniform(32.60, 33.00), 5)
+    s_name = f"IST_AQ_Station_{i:03d}"
+    lat = round(random.uniform(40.90, 41.12), 5)
+    lon = round(random.uniform(28.80, 29.25), 5)
     status = random.choice(statuses)
     inst_date = (datetime(2020, 1, 1) + timedelta(days=random.randint(0, 1800))).strftime("%Y-%m-%d")
     cur.execute("INSERT INTO MONITORING_STATION VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -116,14 +121,14 @@ for i in range(1, 501):
     cur.execute("INSERT INTO AIR_QUALITY_MEASUREMENT VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (i, s_id, m_time, pm25, pm10, no2, aqi))
 
-# 5. SENSITIVE_ZONE (250 kayit)
+# 5. SENSITIVE_ZONE (250 kayit - Istanbul koordinatlari)
 z_types = ["School", "Hospital", "Park", "Elderly Care Center"]
 for i in range(1, ROW_COUNT + 1):
     d_id = random.randint(1, ROW_COUNT)
     z_type = random.choice(z_types)
     z_name = f"{z_type}_{i:03d}"
-    lat = round(random.uniform(39.80, 40.05), 5)
-    lon = round(random.uniform(32.60, 33.00), 5)
+    lat = round(random.uniform(40.90, 41.12), 5)
+    lon = round(random.uniform(28.80, 29.25), 5)
     cur.execute("INSERT INTO SENSITIVE_ZONE VALUES (?, ?, ?, ?, ?, ?)",
                 (i, d_id, z_name, z_type, lat, lon))
 
